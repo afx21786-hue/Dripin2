@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Search, ShoppingBag, User, Menu, X, Heart } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [location, setLocation] = useLocation();
-  const { toast } = useToast();
+  const [location] = useLocation();
   
   const navLinks = [
     { href: '/', label: 'Home' },
@@ -14,34 +12,6 @@ export function Navbar() {
     { href: '/shoes-accessories', label: 'Shoes & Accessories' },
     { href: '/surplus', label: 'Surplus' },
   ];
-
-  const handleSearch = () => {
-    toast({
-      title: "Search",
-      description: "Search functionality coming soon!",
-    });
-  };
-
-  const handleWishlist = () => {
-    toast({
-      title: "Wishlist",
-      description: "Your wishlist is empty. Start adding items!",
-    });
-  };
-
-  const handleAccount = () => {
-    toast({
-      title: "Account",
-      description: "Sign in to access your account.",
-    });
-  };
-
-  const handleCart = () => {
-    toast({
-      title: "Shopping Cart",
-      description: "You have 3 items in your cart.",
-    });
-  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10" data-testid="navbar">
@@ -69,37 +39,37 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-4">
-            <button 
-              onClick={handleSearch}
-              className="p-2 text-white/80 hover:text-[#39FF14] transition-colors"
+            <Link 
+              href="/search"
+              className={`p-2 transition-colors ${location === '/search' ? 'text-[#39FF14]' : 'text-white/80 hover:text-[#39FF14]'}`}
               data-testid="button-search"
             >
               <Search className="w-5 h-5" />
-            </button>
-            <button 
-              onClick={handleWishlist}
-              className="p-2 text-white/80 hover:text-[#39FF14] transition-colors hidden sm:block"
+            </Link>
+            <Link 
+              href="/wishlist"
+              className={`p-2 transition-colors hidden sm:block ${location === '/wishlist' ? 'text-[#39FF14]' : 'text-white/80 hover:text-[#39FF14]'}`}
               data-testid="button-wishlist"
             >
               <Heart className="w-5 h-5" />
-            </button>
-            <button 
-              onClick={handleAccount}
-              className="p-2 text-white/80 hover:text-[#39FF14] transition-colors hidden sm:block"
+            </Link>
+            <Link 
+              href="/account"
+              className={`p-2 transition-colors hidden sm:block ${location === '/account' ? 'text-[#39FF14]' : 'text-white/80 hover:text-[#39FF14]'}`}
               data-testid="button-account"
             >
               <User className="w-5 h-5" />
-            </button>
-            <button 
-              onClick={handleCart}
-              className="relative p-2 text-white/80 hover:text-[#39FF14] transition-colors"
+            </Link>
+            <Link 
+              href="/cart"
+              className={`relative p-2 transition-colors ${location === '/cart' ? 'text-[#39FF14]' : 'text-white/80 hover:text-[#39FF14]'}`}
               data-testid="button-cart"
             >
               <ShoppingBag className="w-5 h-5" />
               <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#39FF14] text-black text-xs font-bold rounded-full flex items-center justify-center">
                 3
               </span>
-            </button>
+            </Link>
             <button 
               className="lg:hidden p-2 text-white/80 hover:text-[#39FF14] transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -127,6 +97,14 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <div className="pt-4 border-t border-white/10 flex gap-4">
+              <Link href="/wishlist" onClick={() => setIsMenuOpen(false)} className="text-white/80 hover:text-[#39FF14]">
+                <Heart className="w-5 h-5" />
+              </Link>
+              <Link href="/account" onClick={() => setIsMenuOpen(false)} className="text-white/80 hover:text-[#39FF14]">
+                <User className="w-5 h-5" />
+              </Link>
+            </div>
           </div>
         </div>
       )}
