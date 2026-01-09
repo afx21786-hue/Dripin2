@@ -1,5 +1,6 @@
 import { Heart, ShoppingBag } from 'lucide-react';
 import { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 interface ProductCardProps {
   id: string;
@@ -14,8 +15,24 @@ interface ProductCardProps {
 export function ProductCard({ id, name, price, originalPrice, image, isNew, isSale }: ProductCardProps) {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const { toast } = useToast();
 
   const discount = originalPrice ? Math.round((1 - price / originalPrice) * 100) : 0;
+
+  const handleWishlist = () => {
+    setIsWishlisted(!isWishlisted);
+    toast({
+      title: isWishlisted ? "Removed from Wishlist" : "Added to Wishlist",
+      description: isWishlisted ? `${name} removed from your wishlist.` : `${name} added to your wishlist.`,
+    });
+  };
+
+  const handleAddToCart = () => {
+    toast({
+      title: "Added to Cart",
+      description: `${name} has been added to your cart.`,
+    });
+  };
 
   return (
     <div 
@@ -45,7 +62,7 @@ export function ProductCard({ id, name, price, originalPrice, image, isNew, isSa
         </div>
 
         <button
-          onClick={() => setIsWishlisted(!isWishlisted)}
+          onClick={handleWishlist}
           className={`absolute top-3 right-3 p-2 rounded-full transition-all duration-300 ${
             isWishlisted 
               ? 'bg-[#FF2F92] text-white' 
@@ -60,6 +77,7 @@ export function ProductCard({ id, name, price, originalPrice, image, isNew, isSa
           isHovered ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
         }`}>
           <button 
+            onClick={handleAddToCart}
             className="w-full py-3 bg-[#39FF14] text-black font-display font-semibold text-sm uppercase tracking-wide rounded-lg flex items-center justify-center gap-2 hover:bg-[#39FF14]/90 transition-colors"
             data-testid={`button-add-cart-${id}`}
           >

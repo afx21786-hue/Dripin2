@@ -1,18 +1,47 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Search, ShoppingBag, User, Menu, X, Heart } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
+  const { toast } = useToast();
   
   const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/clothes', label: 'Clothes' },
-    { href: '/shoes', label: 'Shoes' },
-    { href: '/accessories', label: 'Accessories' },
+    { href: '/shoes-accessories', label: 'Shoes & Accessories' },
     { href: '/surplus', label: 'Surplus' },
   ];
+
+  const handleSearch = () => {
+    toast({
+      title: "Search",
+      description: "Search functionality coming soon!",
+    });
+  };
+
+  const handleWishlist = () => {
+    toast({
+      title: "Wishlist",
+      description: "Your wishlist is empty. Start adding items!",
+    });
+  };
+
+  const handleAccount = () => {
+    toast({
+      title: "Account",
+      description: "Sign in to access your account.",
+    });
+  };
+
+  const handleCart = () => {
+    toast({
+      title: "Shopping Cart",
+      description: "You have 3 items in your cart.",
+    });
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10" data-testid="navbar">
@@ -32,7 +61,7 @@ export function Navbar() {
                 className={`font-display text-sm font-medium tracking-wide uppercase transition-all duration-300 hover:text-[#39FF14] ${
                   location === link.href ? 'text-[#39FF14]' : 'text-white/80'
                 }`}
-                data-testid={`link-${link.label.toLowerCase()}`}
+                data-testid={`link-${link.label.toLowerCase().replace(/ & /g, '-')}`}
               >
                 {link.label}
               </Link>
@@ -41,24 +70,28 @@ export function Navbar() {
 
           <div className="flex items-center gap-4">
             <button 
+              onClick={handleSearch}
               className="p-2 text-white/80 hover:text-[#39FF14] transition-colors"
               data-testid="button-search"
             >
               <Search className="w-5 h-5" />
             </button>
             <button 
+              onClick={handleWishlist}
               className="p-2 text-white/80 hover:text-[#39FF14] transition-colors hidden sm:block"
               data-testid="button-wishlist"
             >
               <Heart className="w-5 h-5" />
             </button>
             <button 
+              onClick={handleAccount}
               className="p-2 text-white/80 hover:text-[#39FF14] transition-colors hidden sm:block"
               data-testid="button-account"
             >
               <User className="w-5 h-5" />
             </button>
             <button 
+              onClick={handleCart}
               className="relative p-2 text-white/80 hover:text-[#39FF14] transition-colors"
               data-testid="button-cart"
             >
@@ -89,7 +122,7 @@ export function Navbar() {
                   location === link.href ? 'text-[#39FF14]' : 'text-white/80'
                 }`}
                 onClick={() => setIsMenuOpen(false)}
-                data-testid={`link-mobile-${link.label.toLowerCase()}`}
+                data-testid={`link-mobile-${link.label.toLowerCase().replace(/ & /g, '-')}`}
               >
                 {link.label}
               </Link>

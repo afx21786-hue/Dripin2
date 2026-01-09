@@ -1,7 +1,23 @@
 import { ArrowRight, Play } from 'lucide-react';
+import { useLocation } from 'wouter';
+import { useToast } from '@/hooks/use-toast';
 import heroImage from '@assets/generated_images/streetwear_fashion_hero_image.png';
 
 export function Hero() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+
+  const handleShopNow = () => {
+    setLocation('/clothes');
+  };
+
+  const handleWatchLookbook = () => {
+    toast({
+      title: "Lookbook",
+      description: "Video lookbook coming soon!",
+    });
+  };
+
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden noise" data-testid="hero-section">
       <div className="absolute inset-0 z-0">
@@ -37,6 +53,7 @@ export function Hero() {
 
           <div className="flex flex-wrap gap-4">
             <button 
+              onClick={handleShopNow}
               className="group inline-flex items-center gap-3 px-8 py-4 bg-[#39FF14] text-black font-display font-semibold text-sm uppercase tracking-wider rounded-full transition-all duration-300 hover:bg-[#39FF14]/90 hover:scale-105 glow-accent"
               data-testid="button-shop-now"
             >
@@ -44,6 +61,7 @@ export function Hero() {
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
             <button 
+              onClick={handleWatchLookbook}
               className="group inline-flex items-center gap-3 px-8 py-4 bg-white/5 text-white border border-white/20 font-display font-semibold text-sm uppercase tracking-wider rounded-full transition-all duration-300 hover:bg-white/10 hover:border-white/40 backdrop-blur-sm"
               data-testid="button-watch-lookbook"
             >
